@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лесная семейка | Лёша, Женя, Ира и Паша</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #fdf3e0 0%, #f9eac3 30%, #e8f5e9 70%, #d7e8d5 100%);
+            background-attachment: fixed;
+            padding: 2rem 1.5rem 3rem;
+            position: relative;
+            overflow-x: hidden;
+            color: #3e3a34;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .forest-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+        }
+
+        .tree {
+            position: absolute;
+            font-size: 6rem;
+            user-select: none;
+            animation: sway 8s ease-in-out infinite;
+        }
+        .tree:nth-child(1) { bottom: 5%; left: 3%; font-size: 7rem; animation-delay: 0s; }
+        .tree:nth-child(2) { bottom: 8%; right: 4%; font-size: 5.5rem; animation-delay: -3s; }
+        .tree:nth-child(3) { top: 12%; left: 2%; font-size: 4rem; animation-delay: -5s; }
+        .tree:nth-child(4) { top: 18%; right: 6%; font-size: 3.8rem; animation-delay: -1.5s; }
+        .mushroom {
+            position: absolute;
+            font-size: 2.5rem;
+            user-select: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        .mushroom:nth-child(5) { bottom: 15%; left: 18%; animation-delay: -2s; }
+        .mushroom:nth-child(6) { bottom: 25%; right: 15%; animation-delay: -4s; font-size: 2rem; }
+        .leaf {
+            position: absolute;
+            font-size: 2rem;
+            user-select: none;
+            animation: drift 10s linear infinite;
+        }
+        .leaf:nth-child(7) { top: 22%; left: 12%; animation-delay: -1s; }
+        .leaf:nth-child(8) { top: 30%; right: 20%; animation-delay: -6s; font-size: 1.6rem; }
+        .leaf:nth-child(9) { top: 55%; left: 8%; animation-delay: -3.5s; font-size: 1.8rem; }
+        .leaf:nth-child(10) { top: 60%; right: 8%; animation-delay: -7s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg) translateY(0); }
+            25% { transform: rotate(1.5deg) translateY(-4px); }
+            50% { transform: rotate(2deg) translateY(0); }
+            75% { transform: rotate(-1deg) translateY(-3px); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes drift {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
+            50% { transform: translate(25px, -30px) rotate(15deg); opacity: 0.4; }
+            100% { transform: translate(-20px, -60px) rotate(-10deg); opacity: 0; }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 950px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.2rem;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 251, 240, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 2rem 2.5rem;
+            border-radius: 60px;
+            box-shadow: 0 15px 40px rgba(100, 70, 30, 0.15), 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid rgba(160, 130, 80, 0.25);
+            width: 100%;
+        }
+        .header h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #4a6741;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 0 rgba(255,255,200,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+        .header .subtitle {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #7b6e55;
+            letter-spacing: 0.5px;
+        }
+
+        .card {
+            background: #fffef7;
+            border-radius: 40px;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 12px 35px rgba(80, 60, 30, 0.12), 0 4px 10px rgba(0,0,0,0.04);
+            border: 2px solid #e7d7b8;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(90, 60, 20, 0.2), 0 8px 20px rgba(0,0,0,0.06);
+            border-color: #c9b080;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(200,180,120,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .card-icon {
+            font-size: 4.5rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.1));
+        }
+        .card h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #4a6741;
+            margin-bottom: 0.2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .age-badge {
+            display: inline-block;
+            background: #f0e5ce;
+            color: #6b5d45;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            margin: 0.3rem 0 0.8rem;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.3px;
+        }
+        .detail {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #5e5340;
+            position: relative;
+            z-index: 1;
+            max-width: 90%;
+            line-height: 1.5;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 0.15rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 700;
+            color: #7a5d2c;
+            white-space: nowrap;
+        }
+
+        .superpower {
+            margin-top: 0.7rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            background: #f8f3e5;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            color: #6d5c3f;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px dashed #d4bc8c;
+        }
+
+        /* Расширенный блок только для Паши */
+        .card-expanded {
+            padding: 2.5rem 2.5rem 3rem;
+            background: #fffef9;
+            border: 3px solid #dbc28b;
+            box-shadow: 0 18px 40px rgba(100, 70, 20, 0.18);
+        }
+        .card-expanded .card-icon {
+            font-size: 5.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .card-expanded h2 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        .card-expanded .age-badge {
+            font-size: 1.35rem;
+            padding: 0.5rem 1.6rem;
+            margin-bottom: 1.2rem;
+        }
+        .extra-info {
+            position: relative;
+            z-index: 1;
+            margin-top: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            width: 100%;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #5b4d36;
+        }
+        .info-chip {
+            background: #f5eedb;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid #dacba4;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+        }
+
+        .parents-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            width: 100%;
+        }
+        .card-parent {
+            flex: 1 1 240px;
+            min-width: 220px;
+            background: #fefcf5;
+        }
+
+        .forest-strip {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            font-size: 2.8rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: #7b6e55;
+            background: rgba(255,251,240,0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(160,130,80,0.2);
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1.2rem 0.8rem 2rem; }
+            .header h1 { font-size: 2.4rem; }
+            .header { padding: 1.5rem 1.2rem; }
+            .card { padding: 1.5rem 1.2rem 1.8rem; }
+            .card h2 { font-size: 1.9rem; }
+            .card-expanded h2 { font-size: 2.2rem; }
+            .tree { font-size: 3.5rem !important; }
+            .tree:nth-child(1) { font-size: 4.5rem !important; }
+            .tree:nth-child(2) { font-size: 3.5rem !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="forest-bg">
+        <span class="tree">🌲</span>
+        <span class="tree">🌳</span>
+        <span class="tree">🌲</span>
+        <span class="tree">🌳</span>
+        <span class="mushroom">🍄</span>
+        <span class="mushroom">🍄‍🟫</span>
+        <span class="leaf">🍂</span>
+        <span class="leaf">🍃</span>
+        <span class="leaf">🌿</span>
+        <span class="leaf">🍁</span>
+    </div>
+
+    <div class="main-container">
+        <div class="header">
+            <h1>
+                <span>🌲</span> Наша лесная семейка <span>🌲</span>
+            </h1>
+            <p class="subtitle">Там, где тепло, уют и пахнет хвоей &nbsp;🦊✨</p>
+        </div>
+
+        <!-- Блок Лёши — только исходные данные -->
+        <div class="card" style="background: linear-gradient(135deg, #fffef7 0%, #fdf8ed 100%); border-color: #e0cd9e;">
+            <div class="card-icon">🚀🌕</div>
+            <h2>Лёша</h2>
+            <span class="age-badge">🌟 11 лет</span>
+            <p class="detail">
+                Мечтает<br>
+                <span class="highlight">🌙 колонизировать Луну</span>
+            </p>
+        </div>
+
+        <!-- Родители -->
+        <div class="parents-row">
+            <div class="card card-parent">
+                <div class="card-icon">🖨️🔧</div>
+                <h2>Женя</h2>
+                <span class="age-badge">Папа</span>
+                <div class="superpower">
+                    <span>⚡</span> Чинит принтеры <span>⚡</span>
+                </div>
+                <p style="margin-top: 0.6rem; font-size: 1.1rem; color: #6b5d45; position: relative; z-index: 1;">
+                    Даже те, что безнадёжно мигают красным. Мастер на все руки.
+                </p>
+            </div>
+
+            <div class="card card-parent">
+                <div class="card-icon">🧁🍰</div>
+                <h2>Ира</h2>
+                <span class="age-badge">Мама</span>
+                <div class="superpower">
+                    <span>✨</span> Лучшие тортики <span>✨</span>
+                </div>
+                <p style="margin-top: 0.6rem; font-size: 1.1rem; color: #6b5d45; position: relative; z-index: 1;">
+                    Бисквит тает во рту, а крем — как облачко. Волшебство на кухне.
+                </p>
+            </div>
+        </div>
+
+        <!-- Расширенный блок Паши -->
+        <div class="card card-expanded" style="background: #fffbf2; border-color: #f2d9a0; max-width: 500px;">
+            <div class="card-icon">👶🍼🐻</div>
+            <h2>Паша</h2>
+            <span class="age-badge">🍭 3 года</span>
+            <p class="detail">
+                Маленький лесной исследователь.
+            </p>
+            <div class="extra-info">
+                <span class="info-chip">🌲 Обнимает деревья</span>
+                <span class="info-chip">🐿️ Кормит белочек</span>
+                <span class="info-chip">📖 Любит сказки</span>
+            </div>
+            <p style="margin-top: 1rem; font-size: 1.2rem; color: #6b5d45; position: relative; z-index: 1; max-width: 90%;">
+                Собирает шишки в корзинку, строит домики из веток и смеётся так, что даже сойки затихают.
+            </p>
+        </div>
+
+        <div class="forest-strip">
+            <span>🦊</span><span>🐿️</span><span>🌲</span><span>🍄</span><span>🦉</span><span>🌳</span><span>🐻</span>
+        </div>
+
+        <div class="footer">
+            🌟 Лесная семейка • 2026 • Мечты сбываются среди деревьев 🌟
+        </div>
+    </div>
+</body>
+</html>
